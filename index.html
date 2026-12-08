@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout / Payment Summary UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero"><h1>CHECKOUT / PAYMENT<br>SUMMARY UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+<div class="comparison">
+<section class="demo basic-demo">
+<h2>BASIC CHECKOUT UI</h2>
+<article class="basic-card">
+  <header class="basic-heading">
+    <div><h3>Order Summary</h3><p>Review your purchase</p></div>
+    <span class="bag-icon">▣</span>
+  </header>
+  <div class="basic-product">
+    <img src="assets/wireless-headphones.jpg" alt="Black wireless headphones">
+    <div class="product-info"><strong>Wireless Headphones</strong><small>Black Edition</small><small>Qty: 1</small></div>
+    <b class="product-price">$89.00</b>
+  </div>
+  <div class="summary-lines">
+    <div><span>Subtotal</span><b>$89.00</b></div>
+    <div><span>Shipping</span><b>$5.00</b></div>
+    <div><span>Tax (10%)</span><b>$9.40</b></div>
+  </div>
+  <div class="total-line"><strong>Total Amount</strong><strong>$103.40</strong></div>
+  <div class="accepted"><span>We Accept</span><b>VISA&nbsp;&nbsp; Mastercard</b></div>
+  <button class="pay-button basic-pay" data-pay="basic">Pay Now <span>→</span></button>
+  <p class="basic-status status" aria-live="polite"></p>
+</article>
+</section>
+
+<section class="demo premium-demo">
+<h2>PREMIUM CHECKOUT UI</h2>
+<article class="premium-card">
+  <header class="premium-heading">
+    <div><span class="eyebrow">PREMIUM CHECKOUT</span><h3>Complete Your Order</h3><p>You're one step away from your purchase.</p></div>
+    <span class="bag-icon premium-bag">▣</span>
+  </header>
+  <div class="premium-product">
+    <img src="assets/wireless-headphones.jpg" alt="Black wireless headphones">
+    <div class="product-info"><strong>Wireless Headphones</strong><small>Black Edition · Premium Audio</small><b>$89.00</b></div>
+    <div class="quantity-control" aria-label="Quantity">
+      <button class="qty-btn minus-btn" type="button" aria-label="Decrease quantity">−</button>
+      <span class="quantity-value" id="quantityValue">1</span>
+      <button class="qty-btn plus-btn" type="button" aria-label="Increase quantity">+</button>
+    </div>
+  </div>
+  <div class="premium-summary">
+    <div><span>Subtotal</span><b id="subtotal">$89.00</b></div>
+    <div><span>Shipping</span><b id="shipping">$5.00</b></div>
+    <div><span>Tax (10%)</span><b id="tax">$9.40</b></div>
+    <div class="premium-total"><strong>Total Amount</strong><strong id="total">$103.40</strong></div>
+    <small>Inclusive of all taxes</small>
+  </div>
+  <div class="payment-method">
+    <div class="method-heading"><strong>Payment Method</strong><span>♢ Secure</span></div>
+    <div class="method-options" role="group" aria-label="Payment method">
+      <button class="method selected" data-method="VISA" aria-pressed="true">VISA</button>
+      <button class="method mastercard" data-method="Mastercard" aria-pressed="false"><i></i><i></i></button>
+      <button class="method" data-method="Card" aria-pressed="false">▤</button>
+    </div>
+  </div>
+  <button class="pay-button premium-pay-btn" data-pay="premium">Pay Now <span>→</span></button>
+  <p class="secure-note">♙ Your payment information is secure and encrypted</p>
+  <p class="premium-status status" aria-live="polite"></p>
+</article>
+</section>
+</div>
+
+<section class="code-grid" aria-label="Readable source code from video">
+<div class="code-window">
+  <div class="window-head"><i></i><i></i><i></i><b>HTML</b></div>
+  <pre><code>&lt;div class="premium-card"&gt;
+  &lt;div class="premium-header"&gt;&lt;/div&gt;
+  &lt;div class="premium-product"&gt;
+    &lt;div class="premium-product-image"&gt;&lt;/div&gt;
+    &lt;div class="premium-product-info"&gt;&lt;/div&gt;
+    &lt;div class="quantity-control"&gt;
+      &lt;button class="qty-btn minus-btn"&gt;
+        &lt;i data-lucide="minus"&gt;&lt;/i&gt;
+      &lt;/button&gt;
+      &lt;span class="quantity-value"&gt;1&lt;/span&gt;
+      &lt;button class="qty-btn plus-btn"&gt;
+        &lt;i data-lucide="plus"&gt;&lt;/i&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-summary"&gt;&lt;/div&gt;
+  &lt;div class="premium-payment"&gt;&lt;/div&gt;
+  &lt;button class="premium-pay-btn"&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+</div>
+<div class="code-window">
+  <div class="window-head"><i></i><i></i><i></i><b>CSS</b></div>
+  <pre><code><em>.premium-product</em> {
+  box-shadow: 0 8px 20px rgba(60, 80, 120, 0.06);
+}
+<em>.premium-product-image</em> {
+  width: 65px; height: 65px; color: #627da9;
+  background: linear-gradient(145deg, #edf2fa, #fff);
+}
+<em>.quantity-control</em> {
+  background: #f2f5fb; border: 1px solid #e7edf7;
+}
+<em>.qty-btn</em> { width: 25px; height: 25px; }
+<em>.qty-btn:hover</em> { background: #617ca8; }
+<em>.premium-pay-btn</em> {
+  background: linear-gradient(110deg,
+    #557ac8, #7699d7);
+}
+<em>.premium-pay-btn.is-success</em> {
+  background: linear-gradient(110deg,
+    #269b76, #42bb91);
+}</code></pre>
+</div>
+<div class="code-window js-code">
+  <div class="window-head"><i></i><i></i><i></i><b>JavaScript</b></div>
+  <pre><code>plusBtn.addEventListener("click", () =&gt; {
+  quantity++;
+  updatePremiumPrice();
+});
+minusBtn.addEventListener("click", () =&gt; {
+  if (quantity &gt; 1) {
+    quantity--;
+    updatePremiumPrice();
+  }
+});</code></pre>
+</div>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
